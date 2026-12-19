@@ -1,0 +1,7 @@
+/.env
+/storage/logs/*.log
+/storage/sessions/*
+/storage/cache/*
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/.htaccess

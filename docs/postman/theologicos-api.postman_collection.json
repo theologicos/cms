@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "theologicos API v1",
+    "description": "Basic JSON API for the theologicos portfolio CMS.\n\nReads are public. The POST request requires the API token from API_TOKEN in .env, sent as `Authorization: Bearer <token>`.\n\nSet the `base_url` and `api_token` collection variables before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "api_token",
+      "value": "paste-your-API_TOKEN-here"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "health"]
+        }
+      }
+    },
+    {
+      "name": "List projects",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/projects?limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "projects"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get project",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/projects/doctrack",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "projects", "doctrack"]
+        }
+      }
+    },
+    {
+      "name": "List articles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/articles?limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "articles"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get article",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/articles/how-obsidian-has-helped-me",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "articles", "how-obsidian-has-helped-me"]
+        }
+      }
+    },
+    {
+      "name": "Create article (draft)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"API test note\",\n  \"summary\": \"Created from Postman.\",\n  \"content\": \"## Hello from the API\\n\\nThis entry was created with a POST request.\",\n  \"tags\": [\"notes\", \"api\"],\n  \"publish_status\": \"draft\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/articles",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "articles"]
+        }
+      }
+    }
+  ]
+}

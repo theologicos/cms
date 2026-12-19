@@ -1,0 +1,27 @@
+# Shared-hosting / InfinityFree front controller.
+# The web root is the project root (htdocs/), so route everything through
+# index.php and serve static files from public/.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Refuse direct web access to application code, data and environment config.
+    RewriteRule ^(app|config|database|docs|routes|storage)(/|$) - [F,L]
+    RewriteRule ^\.env - [F,L]
+    RewriteRule ^README\.md$ - [F,L]
+
+    # Serve static assets and uploads from public/.
+    RewriteRule ^(assets|uploads)/(.*)$ public/$1/$2 [L,QSA]
+
+    # Route everything else through the root front controller.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
